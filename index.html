@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕節糖霜餅乾罐｜團購訂購</title>
+<meta name="description" content="2026 聖誕限定｜手作糖霜餅乾罐團購訂購、回報匯款、查詢訂單">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#9e2a2b; --red-d:#6e1a1c; --green:#24513f; --green-l:#e6efe8;
+  --gold:#c8963e; --gold-l:#f5e6c8; --cream:#fbf6ec; --paper:#fffdf8;
+  --ink:#3b2a22; --muted:#86716a; --line:#eadfcc; --radius:18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.card{scroll-margin-top:70px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--cream);
+  background-image:radial-gradient(circle at 10px 10px,rgba(200,150,62,.10) 2px,transparent 2.5px);background-size:28px 28px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- 頂部 ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(ellipse at 70% 0%,#b8393a 0%,var(--red) 40%,var(--red-d) 100%);padding:46px 20px 70px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lights{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;pointer-events:none}
+.lights::before{content:"";position:absolute;top:-14px;left:-5%;right:-5%;height:30px;border-bottom:2px solid rgba(0,0,0,.35);border-radius:0 0 50% 50%}
+.lights i{position:relative;top:12px;width:10px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:twinkle 2.4s infinite ease-in-out}
+.lights i:nth-child(4n+1){background:#ffd166;box-shadow:0 0 10px #ffd166}
+.lights i:nth-child(4n+2){background:#7bd389;box-shadow:0 0 10px #7bd389;animation-delay:.6s}
+.lights i:nth-child(4n+3){background:#ff8fa3;box-shadow:0 0 10px #ff8fa3;animation-delay:1.2s}
+.lights i:nth-child(4n){background:#8ecae6;box-shadow:0 0 10px #8ecae6;animation-delay:1.8s}
+@keyframes twinkle{50%{opacity:.35}}
+.hero-inner{position:relative;max-width:880px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.ribbon{display:inline-block;background:var(--gold);color:var(--red-d);font-weight:700;font-size:13px;letter-spacing:.12em;padding:4px 14px;border-radius:99px}
+.hero h1{font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.2;margin:14px 0 8px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.hero .sub{opacity:.92;margin:0 0 18px}
+.price{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;color:var(--gold-l)}
+.price small{font-size:16px;font-weight:600;opacity:.85}
+.stock{margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;max-width:360px}
+.stock-top{display:flex;justify-content:space-between;font-size:14px}
+.stock-top b{font-size:22px;color:#fff}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:99px;transition:width 1s;
+  background:repeating-linear-gradient(45deg,#fff 0 8px,#f3c6c6 8px 16px)}
+.hot{margin-top:8px;font-size:13.5px;font-weight:700;color:#ffe08a;animation:twinkle 1.6s infinite}
+.jar{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.28));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--cream);
+  -webkit-mask:radial-gradient(28px 22px at 28px 0,transparent 98%,#000) 0 0/56px 40px repeat-x;mask:radial-gradient(28px 22px at 28px 0,transparent 98%,#000) 0 0/56px 40px repeat-x}
+
+/* ---------- 分頁 ---------- */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:880px;margin:0 auto;display:flex;gap:6px;padding:10px 16px}
+.tab{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
+.tab.on{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(158,42,43,.25)}
+.tab:not(.on):hover{background:var(--gold-l);color:var(--red-d)}
+
+main{max-width:880px;margin:0 auto;padding:22px 16px 40px}
+.card{background:var(--paper);border-radius:var(--radius);padding:22px;margin-bottom:18px;position:relative;
+  box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(110,26,28,.35);border:1px solid var(--line)}
+.card.stitch::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(200,150,62,.45);border-radius:13px;pointer-events:none}
+.card h2{font-size:21px;color:var(--red-d);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.card h2 .ico{font-size:20px}
+.panel{display:none}.panel.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+.banner{background:#fff4d6;border:1px solid #ecd28f;color:#7a5a12;padding:10px 14px;border-radius:12px;font-size:14px;margin-bottom:16px}
+
+/* 須知 */
+.rules{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.rules th,.rules td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.rules th{background:var(--green);color:#fff;font-weight:500;font-size:13.5px}
+.rules tr:last-child td{border-bottom:0}
+.rules td:first-child{font-weight:700;color:var(--green)}
+.rules .late{color:var(--muted);text-decoration:line-through}
+.notes{margin:14px 0 0;padding-left:0;list-style:none;font-size:14.5px}
+.notes li{padding-left:26px;position:relative;margin:7px 0}
+.notes li::before{content:"❄";position:absolute;left:4px;color:var(--gold)}
+
+/* 表單 */
+.step{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--green);margin:22px 0 10px}
+.step:first-of-type{margin-top:0}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;font-family:"Noto Serif TC",serif}
+.qty{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qbtn{width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--red)}
+.qbtn:active{transform:scale(.95)}
+#qty{width:84px;height:46px;text-align:center;font-size:22px;font-weight:700;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.qty .hint{font-size:13px;color:var(--muted)}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m{position:relative;border:1.5px solid var(--line);border-radius:16px;padding:14px 12px;background:#fff;cursor:pointer;transition:.18s}
+.m input{position:absolute;opacity:0}
+.m .t{font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px}
+.m .f{font-size:13px;color:var(--muted);margin-top:2px}
+.m .why{font-size:12.5px;color:var(--red);margin-top:6px;display:none}
+.m:hover{border-color:var(--gold)}
+.m.sel{border-color:var(--red);background:#fff6f4;box-shadow:0 0 0 3px rgba(158,42,43,.12)}
+.m.sel::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center}
+.m.off{opacity:.5;cursor:not-allowed;background:#f6f2ea}
+.m.off .why,.m.late .why{display:block}
+.m.late .why{color:#9a6a0c}
+.warn{margin-top:6px;font-size:13.5px;color:#9a6a0c;background:#fff4d6;border-radius:10px;padding:8px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:14px;font-weight:500}
+.fld>label{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.chk{white-space:nowrap}
+.fld label em{color:var(--red);font-style:normal}
+.fld input,.fld select,.fld textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:none;transition:.15s;width:100%}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,62,.18)}
+.fld .tip{font-size:12.5px;color:var(--muted)}
+.fld.bad input,.fld.bad select{border-color:var(--red)}
+.err{font-size:12.5px;color:var(--red);min-height:0}
+.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.sub-box{margin-top:12px;padding:14px;border-radius:14px;background:var(--green-l);border:1px solid #cfe0d4;display:none}
+.sub-box.on{display:block;animation:fade .3s}
+.sub-box .info{font-size:13.5px;color:var(--green);margin:0 0 10px}
+
+.summary{margin-top:22px;border-radius:16px;background:linear-gradient(135deg,#fff8ec,#fdf0e0);border:1px solid var(--gold-l);padding:16px 18px}
+.summary .row{display:flex;justify-content:space-between;padding:4px 0;font-size:15px}
+.summary .total{border-top:1.5px dashed var(--gold);margin-top:8px;padding-top:10px;font-weight:700;font-size:18px;color:var(--red-d)}
+.summary .total b{font-family:"Noto Serif TC",serif;font-size:26px}
+.summary .ship{font-size:13.5px;color:var(--green);margin-top:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:16px;cursor:pointer;transition:.18s}
+.btn.main{width:100%;margin-top:18px;background:var(--red);color:#fff;box-shadow:0 8px 18px -8px rgba(158,42,43,.7)}
+.btn.main:hover{background:var(--red-d)}
+.btn.main:disabled{background:#c9b8b0;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--red-d)}
+.btn.green{background:var(--green);color:#fff}
+.btn.sm{padding:7px 12px;font-size:13.5px;border-radius:10px}
+.form-msg{margin-top:10px;font-size:14px;color:var(--red);text-align:center;min-height:1em}
+
+/* 成功 */
+.done{text-align:center}
+.done .big{font-size:46px;line-height:1}
+.done h3{font-size:24px;color:var(--green);margin:8px 0 4px}
+.oid{display:inline-block;font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;color:var(--red);letter-spacing:.06em;background:var(--gold-l);padding:4px 18px;border-radius:12px;margin:6px 0}
+.bank{text-align:left;margin:18px auto 0;max-width:460px;border-radius:16px;border:1.5px solid var(--gold);background:#fffaf0;padding:16px}
+.bank h4{margin:0 0 8px;font-family:"Noto Serif TC",serif;color:var(--red-d);font-size:17px}
+.bank .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.bank .r:last-child{border-bottom:0}
+.bank .r span:first-child{color:var(--muted);flex:none}
+.bank .r b{font-size:16px;text-align:right;word-break:break-all}
+.done .next{margin-top:16px;font-size:14px;color:var(--muted)}
+.done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* 查詢結果 */
+.olist{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.oc{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.oc-top b{font-family:"Noto Serif TC",serif;font-size:19px;color:var(--red-d)}
+.oc-meta{font-size:14px;color:var(--muted);margin-top:6px}
+.oc-meta div{margin:2px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:99px;font-weight:700}
+.c-unpaid{background:#fde4e1;color:var(--red)}
+.c-report{background:#fff1cc;color:#8a6510}
+.c-paid{background:#dff0e3;color:var(--green)}
+.c-ship{background:#e3edf7;color:#2c5c8a}
+.c-cancel{background:#eee;color:#888}
+.empty{text-align:center;color:var(--muted);padding:20px 0}
+
+footer{text-align:center;padding:26px 16px 40px;color:var(--muted);font-size:13.5px}
+footer .holly{font-size:22px;letter-spacing:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .hero{padding:40px 18px 64px}
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .stock{margin-left:auto;margin-right:auto}
+  .jar{max-width:200px;grid-row:1}
+  .methods{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .card{padding:18px}
+  .rules th:nth-child(3),.rules td:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="snow"></canvas>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-inner">
+    <div>
+      <span class="ribbon">2026 聖誕限定團購</span>
+      <h1>聖誕節<br>糖霜餅乾罐</h1>
+      <p class="sub">一片一片手繪糖霜，裝進一罐暖暖的聖誕祝福 🎄</p>
+      <div class="price">NT$ <span id="priceTxt">380</span> <small>／罐</small></div>
+      <div class="stock">
+        <div class="stock-top"><span>限量 <span id="totalTxt">80</span> 罐｜已搶購 <span id="soldTxt">--</span> 罐</span><span>剩 <b id="remainTxt">--</b> 罐</span></div>
+        <div class="bar"><span id="bar"></span></div>
+        <div class="hot" id="hot" hidden></div>
+      </div>
+    </div>
+    <!-- 餅乾罐插畫 -->
+    <svg class="jar" viewBox="0 0 260 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".15"/><stop offset=".8" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+        <clipPath id="jarClip"><rect x="42" y="78" width="176" height="200" rx="34"/></clipPath>
+      </defs>
+      <!-- 罐內餅乾 -->
+      <g clip-path="url(#jarClip)">
+        <rect x="42" y="78" width="176" height="200" fill="#fdf3e1" opacity=".9"/>
+        <!-- 圓餅乾 -->
+        <circle cx="86" cy="248" r="30" fill="#d9a066"/><circle cx="86" cy="248" r="22" fill="#fff"/><circle cx="86" cy="248" r="22" fill="none" stroke="#e05a5a" stroke-width="3" stroke-dasharray="5 4"/>
+        <circle cx="178" cy="252" r="28" fill="#d9a066"/><circle cx="178" cy="252" r="20" fill="#7bc29a"/><circle cx="171" cy="246" r="3" fill="#fff"/><circle cx="184" cy="256" r="3" fill="#fff"/><circle cx="176" cy="261" r="3" fill="#ffd166"/>
+        <!-- 星星 -->
+        <g transform="translate(132 214) rotate(-12)"><path d="M0-34 9-11 34-11 14 4 21 29 0 14-21 29-14 4-34-11-9-11Z" fill="#d9a066"/><path d="M0-25 6-8 25-8 10 3 15 21 0 11-15 21-10 3-25-8-6-8Z" fill="#ffe08a"/><circle r="3" fill="#fff"/></g>
+        <!-- 聖誕樹 -->
+        <g transform="translate(78 182) rotate(8)"><path d="M0-38 26 10H-26Z" fill="#d9a066"/><path d="M0-30 19 5H-19Z" fill="#3f8f62"/><path d="M-12-6 Q0 0 12-8" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="-5" cy="-12" r="2.6" fill="#ff8fa3"/><circle cx="6" cy="-2" r="2.6" fill="#ffd166"/><rect x="-5" y="10" width="10" height="9" fill="#b9814c"/></g>
+        <!-- 雪人 -->
+        <g transform="translate(180 186) rotate(-10)"><circle cy="10" r="20" fill="#d9a066"/><circle cy="-16" r="14" fill="#d9a066"/><circle cy="10" r="15" fill="#fff"/><circle cy="-16" r="10" fill="#fff"/><path d="M-10-22h20" stroke="#9e2a2b" stroke-width="5" stroke-linecap="round"/><circle cx="-3" cy="-16" r="1.6" fill="#3b2a22"/><circle cx="4" cy="-16" r="1.6" fill="#3b2a22"/><path d="M0-12l7 2-7 1" fill="#f08a3c"/><circle cy="6" r="1.8" fill="#9e2a2b"/><circle cy="14" r="1.8" fill="#9e2a2b"/></g>
+        <!-- 襪子 -->
+        <g transform="translate(130 142) rotate(14)"><path d="M-12-26h22v30c0 6 4 9 12 9 9 0 10 15 0 15H-2c-8 0-10-6-10-12Z" fill="#d9a066"/><path d="M-8-22h14v26c0 7 4 11 12 11 4 0 4 6 0 6H-1c-5 0-7-3-7-8Z" fill="#e05a5a"/><rect x="-13" y="-30" width="24" height="9" rx="4" fill="#fff"/></g>
+        <!-- 薑餅人 -->
+        <g transform="translate(98 116) rotate(-14)"><circle cy="-16" r="11" fill="#c8864d"/><path d="M-8-6h16l14 6c5 2 3 8-2 7L16 5l4 18c1 6-6 7-8 2L0 12l-12 13c-2 5-9 4-8-2l4-18-10 2c-5 1-7-5-2-7Z" fill="#c8864d"/><path d="M-5-14q5 5 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-19" r="1.6" fill="#fff"/><circle cx="4" cy="-19" r="1.6" fill="#fff"/><circle cy="0" r="2" fill="#e05a5a"/><circle cy="7" r="2" fill="#7bc29a"/></g>
+      </g>
+      <!-- 玻璃 -->
+      <rect x="42" y="78" width="176" height="200" rx="34" fill="url(#glass)" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+      <path d="M62 110 q-6 60 4 140" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- 罐口與蓋子 -->
+      <rect x="58" y="62" width="144" height="22" rx="8" fill="#f3e6d6" stroke="#fff" stroke-width="2"/>
+      <path d="M50 64c0-16 12-26 30-26h100c18 0 30 10 30 26Z" fill="#c23b3d"/>
+      <path d="M50 64c0-16 12-26 30-26h100c18 0 30 10 30 26Z" fill="none" stroke="#7e1d1f" stroke-width="2"/>
+      <path d="M60 52h140" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+      <!-- 緞帶 -->
+      <rect x="120" y="36" width="20" height="246" fill="#c8963e" opacity=".92"/>
+      <path d="M130 36c-30-30-58-10-40 6 10 9 30 2 40-6Zm0 0c30-30 58-10 40 6-10 9-30 2-40-6Z" fill="#d9a54a" stroke="#a87a2b" stroke-width="2"/>
+      <circle cx="130" cy="36" r="8" fill="#e8b85c" stroke="#a87a2b" stroke-width="2"/>
+      <!-- 吊牌 -->
+      <g transform="translate(176 120) rotate(10)"><path d="M0 0h42l10 14-10 14H0Z" fill="#fffaf0" stroke="#c8963e" stroke-width="2"/><circle cx="44" cy="14" r="3" fill="#c8963e"/><text x="20" y="19" font-size="12" text-anchor="middle" fill="#9e2a2b" font-family="serif" font-weight="700">Noel</text></g>
+      <path d="M216 134 L200 126" stroke="#c8963e" stroke-width="1.5"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-in">
+    <button class="tab on" data-tab="order">🎁 我要訂購</button>
+    <button class="tab" data-tab="report">💌 回報匯款</button>
+    <button class="tab" data-tab="query">🔍 查詢訂單</button>
+  </div>
+</nav>
+
+<main>
+  <div class="banner" id="demoBanner" hidden>🛠️ 預覽模式：尚未連接訂單試算表，送出的資料不會真的存起來。</div>
+
+  <!-- ===== 我要訂購 ===== -->
+  <section class="panel on" id="p-order">
+    <div class="card stitch">
+      <h2><span class="ico">📜</span>訂購須知</h2>
+      <table class="rules">
+        <thead><tr><th>交貨方式</th><th>運費</th><th>數量</th><th>最晚下單</th></tr></thead>
+        <tbody>
+          <tr><td>🏠 自取</td><td>免運</td><td>不限</td><td id="ld-pickup">12/17（四）</td></tr>
+          <tr><td>🏪 超商寄送</td><td>60 元</td><td>1–19 罐</td><td id="ld-cvs">12/14（一）</td></tr>
+          <tr><td>📮 郵局寄送</td><td>免運</td><td>20 罐以上</td><td id="ld-post">12/14（一）</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>自<b>下單日</b>起算 <b>5 個工作天</b>出貨（週六、日不算）。</li>
+        <li>超商、郵局最晚 <b>12/21</b> 出貨；自取最晚 <b>12/24</b> 取貨。<br>超過最晚下單日<b>仍可下單</b>，但出貨日請私訊確認。</li>
+        <li>自取地點：和平東路四段（詳細地址私訊告知）。平日限晚上 <b>7:00–10:00</b>，假日請私訊討論；<b>自取請先傳訊息約時間</b>。</li>
+        <li>下單後畫面會顯示匯款帳號，匯款完成請回到本頁「<b>回報匯款</b>」。</li>
+      </ul>
+    </div>
+
+    <div class="card" id="orderCard">
+      <h2><span class="ico">🎄</span>填寫訂購單</h2>
+      <form id="orderForm" novalidate>
+        <div class="step"><span class="n">1</span>訂購數量</div>
+        <div class="qty">
+          <button type="button" class="qbtn" id="qMinus" aria-label="減少">−</button>
+          <input id="qty" type="number" inputmode="numeric" min="1" value="1" aria-label="數量">
+          <button type="button" class="qbtn" id="qPlus" aria-label="增加">＋</button>
+          <span class="hint">罐　<span id="qtyHint"></span></span>
+        </div>
+
+        <div class="step"><span class="n">2</span>訂購人資料</div>
+        <div class="grid">
+          <div class="fld"><label>姓名 <em>*</em></label><input id="name" autocomplete="name"></div>
+          <div class="fld"><label>手機 <em>*</em></label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx"><span class="tip">查詢訂單、回報匯款都會用到</span></div>
+          <div class="fld"><label>LINE 暱稱</label><input id="lineName" placeholder="方便聯絡用"></div>
+          <div class="fld full"><label>備註</label><textarea id="note" rows="2" placeholder="例：希望週三晚上取貨"></textarea></div>
+        </div>
+
+        <div class="step"><span class="n">3</span>交貨方式</div>
+        <div class="methods" id="methods">
+          <label class="m" data-m="pickup"><input type="radio" name="method" value="pickup"><div class="t">🏠 自取</div><div class="f">免運｜和平東路四段</div><div class="why"></div></label>
+          <label class="m" data-m="cvs"><input type="radio" name="method" value="cvs"><div class="t">🏪 超商寄送</div><div class="f">運費 60 元｜1–19 罐</div><div class="why"></div></label>
+          <label class="m" data-m="post"><input type="radio" name="method" value="post"><div class="t">📮 郵局寄送</div><div class="f">免運｜20 罐以上</div><div class="why"></div></label>
+        </div>
+        <div class="err" id="err-method"></div>
+
+        <div class="sub-box" id="box-pickup">
+          <p class="info">📍 和平東路四段（詳細地址私訊告知）<br>⏰ 平日 19:00–22:00，假日請私訊討論。下單後請先傳訊息約取件時間。</p>
+        </div>
+        <div class="step"><span class="n">4</span><span id="rcvTitle">收件人資料</span>
+          <label class="chk" style="margin-left:auto;font-weight:400"><input type="checkbox" id="sameRcv" checked>同訂購人</label></div>
+        <div class="grid">
+          <div class="fld"><label><span id="rcvNameLbl">收件人姓名</span> <em>*</em></label><input id="rcvName" placeholder="超商取貨須與證件姓名相同"></div>
+          <div class="fld"><label><span id="rcvPhoneLbl">收件人手機</span> <em>*</em></label><input id="rcvPhone" inputmode="tel" placeholder="09xxxxxxxx"></div>
+        </div>
+        <div class="sub-box" id="box-cvs">
+          <div class="grid">
+            <div class="fld"><label>超商 <em>*</em></label>
+              <select id="cvsChain"><option value="">請選擇</option><option>7-11</option><option>全家</option></select></div>
+            <div class="fld"><label>門市名稱 <em>*</em></label><input id="cvsStore" placeholder="例：和平門市"></div>
+            <div class="fld full"><label>門市店號 <em>*</em></label><input id="cvsCode" inputmode="numeric" maxlength="6" placeholder="例：123456"><span class="tip">可在超商官網「門市查詢」或 App 找到</span></div>
+          </div>
+        </div>
+        <div class="sub-box" id="box-post">
+          <div class="fld"><label>收件地址 <em>*</em></label><input id="postAddr" placeholder="含郵遞區號"></div>
+        </div>
+        <div class="err" id="err-rcv-method"></div>
+
+        <div class="summary">
+          <div class="row"><span>糖霜餅乾罐 × <span id="sQty">1</span></span><span id="sSub">380 元</span></div>
+          <div class="row"><span>運費</span><span id="sFee">—</span></div>
+          <div class="row total"><span>應付金額</span><span><b id="sTotal">380</b> 元</span></div>
+          <div class="ship" id="sShip"></div>
+        </div>
+
+        <button class="btn main" type="submit" id="submitBtn">送出訂單 🎅</button>
+        <div class="form-msg" id="orderMsg"></div>
+      </form>
+    </div>
+
+    <div class="card stitch done" id="doneCard" hidden>
+      <div class="big">🎉</div>
+      <h3>訂單已送出，謝謝你！</h3>
+      <div>你的訂單編號</div>
+      <div class="oid" id="dId">XC-001</div>
+      <div id="dDesc" style="color:var(--muted);font-size:14.5px"></div>
+      <div class="bank">
+        <h4>💳 請匯款 <span id="dTotal" style="color:var(--red)"></span> 元至</h4>
+        <div class="r"><span>銀行</span><b id="bBank">—</b></div>
+        <div class="r"><span>帳號</span><b id="bAcct">—</b> <button class="btn ghost sm" type="button" id="copyAcct">複製</button></div>
+        <div class="r"><span>戶名</span><b id="bName">—</b></div>
+      </div>
+      <p class="next" id="dNext">匯款完成後，請按下方「回報匯款」，填寫帳號後五碼。<br>請記下訂單編號，或截圖這個畫面。</p>
+      <div class="acts">
+        <button class="btn green" type="button" id="goReport">💌 去回報匯款</button>
+        <button class="btn ghost" type="button" id="newOrder">再訂一筆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 回報匯款 ===== -->
+  <section class="panel" id="p-report">
+    <div class="card stitch">
+      <h2><span class="ico">💌</span>回報匯款</h2>
+      <form id="reportForm" novalidate>
+        <div class="grid">
+          <div class="fld"><label>訂單編號 <em>*</em></label><input id="rId" placeholder="例：XC-001" autocapitalize="characters"></div>
+          <div class="fld"><label>訂購人手機 <em>*</em></label><input id="rPhone" inputmode="tel" placeholder="09xxxxxxxx"></div>
+          <div class="fld"><label>匯款帳號後五碼 <em>*</em></label><input id="rLast5" inputmode="numeric" maxlength="5" placeholder="12345"></div>
+          <div class="fld"><label>匯款金額 <em>*</em></label><input id="rAmount" inputmode="numeric" placeholder="例：760"></div>
+          <div class="fld full"><label>匯款日期時間 <em>*</em></label><input id="rTime" type="datetime-local"></div>
+        </div>
+        <button class="btn main" type="submit" id="reportBtn">送出匯款回報</button>
+        <div class="form-msg" id="reportMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== 查詢訂單 ===== -->
+  <section class="panel" id="p-query">
+    <div class="card stitch">
+      <h2><span class="ico">🔍</span>查詢訂單</h2>
+      <form id="queryForm" novalidate>
+        <div class="fld"><label>訂購人手機</label>
+          <div style="display:flex;gap:8px"><input id="qPhone" inputmode="tel" placeholder="09xxxxxxxx"><button class="btn green" type="submit" id="queryBtn" style="flex:none">查詢</button></div>
+        </div>
+        <div class="form-msg" id="queryMsg"></div>
+      </form>
+      <div class="olist" id="olist"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="holly">🍪 🎄 🍪</div>
+  <p>有任何問題，歡迎私訊官方 LINE<br><a id="lineLink" class="btn green sm" href="#" target="_blank" rel="noopener" hidden style="margin-top:8px;text-decoration:none">💬 加入官方 LINE</a></p>
+  <p>Merry Christmas & Happy New Year</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======== 設定：部署 Google Apps Script 後，把網址貼在這裡 ======== */
+const API_URL = '';
+
+/* ======== 團購規則（要和 Code.gs 一致） ======== */
+const RULE = {
+  price: 380, total: 80, shipFee: 60, cvsMax: 19, postMin: 20, workDays: 5,
+  deadline: { pickup: '2026-12-24', cvs: '2026-12-21', post: '2026-12-21' },
+  holidays: ['2026-12-25', '2027-01-01']
+};
+const MNAME = { pickup: '自取', cvs: '超商寄送', post: '郵局寄送' };
+const WK = '日一二三四五六';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO = !API_URL;
+let STATUS = null;   // 伺服器回傳的狀態
+let lastOrder = null;
+
+/* ---------- 日期（以台灣時間計算） ---------- */
+const todayTW = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+const P = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const F = d => d.toISOString().slice(0, 10);
+function addWork(s, n) { const d = P(s); let c = 0; while (c < n) { d.setUTCDate(d.getUTCDate() + 1); const w = d.getUTCDay(); if (w && w !== 6 && !RULE.holidays.includes(F(d))) c++; } return F(d); }
+function lastOrderDay(deadline) { const d = P(deadline); while (addWork(F(d), RULE.workDays) > deadline) d.setUTCDate(d.getUTCDate() - 1); return F(d); }
+const md = s => { const d = P(s); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WK[d.getUTCDay()]}）`; };
+
+function localStatus() {
+  const today = todayTW(), ship = addWork(today, RULE.workDays), opt = {};
+  for (const m in RULE.deadline) { const lo = lastOrderDay(RULE.deadline[m]); opt[m] = { available: today <= lo, lastOrder: lo, shipDate: ship }; }
+  return { ok: true, open: true, price: RULE.price, total: RULE.total, remaining: RULE.total - 30, lineUrl: '', options: opt, demo: true };
+}
+
+/* ---------- API ---------- */
+async function apiGet(params) {
+  const r = await fetch(API_URL + '?' + new URLSearchParams(params));
+  return r.json();
+}
+async function apiPost(data) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+  return r.json();
+}
+
+/* ---------- 分頁 ---------- */
+function showTab(t) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+  window.scrollTo({ top: $('.tabs').offsetTop, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+/* ---------- 狀態載入 ---------- */
+async function loadStatus() {
+  if (DEMO) { STATUS = localStatus(); $('#demoBanner').hidden = false; }
+  else {
+    try { STATUS = await apiGet({ action: 'stock' }); if (!STATUS.ok) throw 0; }
+    catch (e) { STATUS = localStatus(); STATUS.remaining = null; toast('暫時連不到訂單系統，請稍後再試'); }
+  }
+  RULE.price = STATUS.price || RULE.price;
+  $('#priceTxt').textContent = RULE.price;
+  $('#totalTxt').textContent = STATUS.total;
+  if (STATUS.remaining != null) setTimeout(paintStock, 200);
+  for (const m in STATUS.options) {
+    const o = STATUS.options[m], el = $('#ld-' + m);
+    el.innerHTML = esc(md(o.lastOrder)) + (o.available ? '' : '<br><small style="color:#9a6a0c;text-decoration:none">已過，仍可下單</small>');
+  }
+  if (STATUS.lineUrl) { const a = $('#lineLink'); a.href = STATUS.lineUrl; a.hidden = false; }
+  refresh();
+}
+
+function paintStock() {
+  const r = Math.max(0, STATUS.remaining), t = STATUS.total, sold = t - r;
+  $('#remainTxt').textContent = r; $('#soldTxt').textContent = sold;
+  $('#bar').style.width = Math.min(100, sold / t * 100) + '%';
+  const hot = $('#hot');
+  if (r === 0) { hot.textContent = '🎄 已全部售完，謝謝大家！'; hot.hidden = false; }
+  else if (r <= Math.max(10, Math.round(t * 0.2))) { hot.textContent = `🔥 熱銷中，只剩最後 ${r} 罐！`; hot.hidden = false; }
+  else if (sold / t >= 0.3) { hot.textContent = `✨ 已售出 ${Math.round(sold / t * 100)}%，手刀下單！`; hot.hidden = false; }
+  else hot.hidden = true;
+}
+
+/* ---------- 訂購表單 ---------- */
+const qtyEl = $('#qty');
+const getQty = () => Math.max(0, parseInt(qtyEl.value, 10) || 0);
+$('#qMinus').onclick = () => { qtyEl.value = Math.max(1, getQty() - 1); refresh(); };
+$('#qPlus').onclick = () => { qtyEl.value = getQty() + 1; refresh(); };
+qtyEl.oninput = refresh;
+document.querySelectorAll('input[name=method]').forEach(r => r.onchange = refresh);
+
+const isLate = m => { const o = STATUS?.options?.[m]; return !!(o && !o.available); };
+function methodState(m, q) {
+  if (m === 'cvs' && q > RULE.cvsMax) return `超商最多 ${RULE.cvsMax} 罐`;
+  if (m === 'post' && q < RULE.postMin) return `${RULE.postMin} 罐以上才能選`;
+  return '';
+}
+function curMethod() { const r = document.querySelector('input[name=method]:checked'); return r ? r.value : ''; }
+
+function refresh() {
+  const q = getQty();
+  const remain = STATUS?.remaining;
+  const closed = STATUS && (!STATUS.open || remain === 0);
+  $('#qtyHint').textContent = remain != null ? `（還剩 ${Math.max(0, remain)} 罐）` : '';
+  document.querySelectorAll('.m').forEach(lab => {
+    const m = lab.dataset.m, why = methodState(m, q), inp = lab.querySelector('input');
+    lab.classList.toggle('off', !!why); inp.disabled = !!why;
+    const late = !why && isLate(m);
+    lab.classList.toggle('late', late);
+    lab.querySelector('.why').textContent = why || (late ? '⚠️ 已過最晚下單日，出貨日請私訊確認' : '');
+    if (why && inp.checked) inp.checked = false;
+  });
+  const m = curMethod();
+  document.querySelectorAll('.m').forEach(lab => lab.classList.toggle('sel', lab.dataset.m === m));
+  ['pickup', 'cvs', 'post'].forEach(k => $('#box-' + k).classList.toggle('on', k === m));
+  const who = m === 'pickup' ? '取件人' : '收件人';
+  $('#rcvTitle').textContent = who + '資料'; $('#rcvNameLbl').textContent = who + '姓名'; $('#rcvPhoneLbl').textContent = who + '手機';
+  $('#err-rcv-method').textContent = m ? '' : '';
+  const fee = m === 'cvs' ? RULE.shipFee : 0, sub = q * RULE.price;
+  $('#sQty').textContent = q;
+  $('#sSub').textContent = sub.toLocaleString() + ' 元';
+  $('#sFee').textContent = m ? (fee ? fee + ' 元' : '免運') : '—';
+  $('#sTotal').textContent = (sub + fee).toLocaleString();
+  const ship = STATUS?.options?.pickup?.shipDate;
+  const dl = { pickup: '12/24', cvs: '12/21', post: '12/21' }[m];
+  $('#sShip').innerHTML = !ship ? '' : (m && isLate(m))
+    ? `<div class="warn">⚠️ 已超過最晚下單日 ${esc(md(STATUS.options[m].lastOrder))}，可能無法在 ${dl} 前${m === 'pickup' ? '取貨' : '出貨'}，下單後請私訊確認出貨日。</div>`
+    : (m === 'pickup' ? `📦 預計 ${md(ship)} 起可取貨（請先私訊約時間）` : `📦 預計 ${md(ship)} 前出貨`);
+  const btn = $('#submitBtn');
+  if (closed) { btn.disabled = true; btn.textContent = remain === 0 ? '已售完，謝謝大家 🎄' : '目前已截止訂購'; }
+  else { btn.disabled = false; btn.textContent = '送出訂單 🎅'; }
+  syncSame();
+}
+
+function syncSame() {
+  if ($('#sameRcv').checked) { $('#rcvName').value = $('#name').value.trim(); $('#rcvPhone').value = $('#phone').value.trim(); }
+}
+['#name', '#phone'].forEach(s => $(s).addEventListener('input', syncSame));
+$('#sameRcv').onchange = syncSame;
+['#rcvName', '#rcvPhone'].forEach(s => $(s).addEventListener('input', () => $('#sameRcv').checked = false));
+
+const PHONE = /^09\d{8}$/;
+const normPhone = s => s.replace(/[\s-]/g, '');
+function mark(sel, bad) { $(sel).closest('.fld')?.classList.toggle('bad', bad); return bad; }
+
+function validateOrder() {
+  let bad = [];
+  const q = getQty(), m = curMethod();
+  if (q < 1) bad.push('數量至少 1 罐');
+  if (STATUS?.remaining != null && q > STATUS.remaining) bad.push(`只剩 ${STATUS.remaining} 罐`);
+  $('#err-method').textContent = m ? '' : '請選擇交貨方式';
+  if (!m) bad.push('交貨方式');
+  if (mark('#name', !$('#name').value.trim())) bad.push('姓名');
+  if (mark('#phone', !PHONE.test(normPhone($('#phone').value)))) bad.push('手機格式');
+  if (mark('#rcvName', !$('#rcvName').value.trim())) bad.push('收件人姓名');
+  if (mark('#rcvPhone', !PHONE.test(normPhone($('#rcvPhone').value)))) bad.push('收件人手機');
+  if (m === 'cvs') {
+    if (mark('#cvsChain', !$('#cvsChain').value)) bad.push('超商');
+    if (mark('#cvsStore', !$('#cvsStore').value.trim())) bad.push('門市名稱');
+    if (mark('#cvsCode', !/^\d{5,6}$/.test($('#cvsCode').value.trim()))) bad.push('門市店號（5–6 位數字）');
+  }
+  if (m === 'post' && mark('#postAddr', $('#postAddr').value.trim().length < 6)) bad.push('收件地址');
+  return bad;
+}
+
+$('#orderForm').onsubmit = async e => {
+  e.preventDefault();
+  const bad = validateOrder();
+  if (bad.length) { $('#orderMsg').textContent = '請確認：' + bad.join('、'); return; }
+  const m = curMethod();
+  const data = {
+    action: 'order', qty: getQty(), method: m,
+    name: $('#name').value.trim(), phone: normPhone($('#phone').value), lineName: $('#lineName').value.trim(), note: $('#note').value.trim(),
+    cvsChain: m === 'cvs' ? $('#cvsChain').value : '', cvsStore: m === 'cvs' ? $('#cvsStore').value.trim() : '', cvsCode: m === 'cvs' ? $('#cvsCode').value.trim() : '',
+    recipient: $('#rcvName').value.trim(), rPhone: normPhone($('#rcvPhone').value), address: m === 'post' ? $('#postAddr').value.trim() : ''
+  };
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '送出中…'; $('#orderMsg').textContent = '';
+  try {
+    let res;
+    if (DEMO) {
+      await new Promise(r => setTimeout(r, 600));
+      const fee = m === 'cvs' ? RULE.shipFee : 0;
+      res = { ok: true, order: { id: 'XC-013', qty: data.qty, fee, total: data.qty * RULE.price + fee, method: m, shipDate: STATUS.options[m].shipDate },
+              bank: { bank: '（銀行名稱）', code: '000', account: '（帳號會從試算表讀取）', name: '（戶名）' } };
+    } else res = await apiPost(data);
+    if (!res.ok) throw new Error(res.msg || '送出失敗');
+    showDone(res, data);
+  } catch (err) {
+    $('#orderMsg').textContent = err.message || '送出失敗，請稍後再試';
+    refresh();
+  }
+};
+
+function showDone(res, data) {
+  const o = res.order, b = res.bank || {};
+  lastOrder = { id: o.id, phone: data.phone, total: o.total };
+  try { localStorage.setItem('xc_last', JSON.stringify(lastOrder)); } catch (e) {}
+  $('#dId').textContent = o.id;
+  $('#dTotal').textContent = o.total.toLocaleString();
+  $('#dDesc').textContent = `${o.qty} 罐｜${MNAME[o.method]}${o.fee ? '（含運費 ' + o.fee + ' 元）' : ''}｜` + (isLate(o.method) ? '出貨日請私訊確認' : `預計 ${md(o.shipDate)}${o.method === 'pickup' ? ' 起可取貨' : ' 前出貨'}`);
+  $('#bBank').textContent = [b.bank, b.code && '(' + b.code + ')'].filter(Boolean).join(' ') || '—';
+  $('#bAcct').textContent = b.account || '—';
+  $('#bName').textContent = b.name || '—';
+  $('#dNext').innerHTML = (o.method === 'pickup' ? '<b style="color:var(--red)">自取請先私訊約取件時間（平日 19:00–22:00）。</b><br>' : '') +
+    '匯款完成後，請按下方「回報匯款」，填寫帳號後五碼。<br>請記下訂單編號，或截圖這個畫面。';
+  $('#orderCard').hidden = true; $('#doneCard').hidden = false;
+  $('#doneCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (STATUS.remaining != null) { STATUS.remaining -= o.qty; paintStock(); }
+}
+$('#copyAcct').onclick = () => { navigator.clipboard?.writeText($('#bAcct').textContent.replace(/\s/g, '')).then(() => toast('已複製帳號')); };
+$('#goReport').onclick = () => { fillReport(lastOrder); showTab('report'); };
+$('#newOrder').onclick = () => { $('#orderForm').reset(); qtyEl.value = 1; $('#doneCard').hidden = true; $('#orderCard').hidden = false; refresh(); };
+
+/* ---------- 回報匯款 ---------- */
+function fillReport(o) { if (!o) return; $('#rId').value = o.id; $('#rPhone').value = o.phone; if (o.total) $('#rAmount').value = o.total; }
+$('#reportForm').onsubmit = async e => {
+  e.preventDefault();
+  const id = $('#rId').value.trim().toUpperCase(), phone = normPhone($('#rPhone').value), l5 = $('#rLast5').value.trim(), amt = $('#rAmount').value.trim(), t = $('#rTime').value;
+  const bad = [];
+  if (mark('#rId', !/^XC-?\d{3,}$/.test(id))) bad.push('訂單編號');
+  if (mark('#rPhone', !PHONE.test(phone))) bad.push('手機');
+  if (mark('#rLast5', !/^\d{5}$/.test(l5))) bad.push('後五碼（5 位數字）');
+  if (mark('#rAmount', !/^\d+$/.test(amt))) bad.push('金額');
+  if (mark('#rTime', !t)) bad.push('匯款時間');
+  const msg = $('#reportMsg'); msg.style.color = '';
+  if (bad.length) { msg.textContent = '請確認：' + bad.join('、'); return; }
+  const btn = $('#reportBtn'); btn.disabled = true; btn.textContent = '送出中…';
+  try {
+    const res = DEMO ? (await new Promise(r => setTimeout(r, 500)), { ok: true, msg: '已收到你的匯款回報，確認入帳後會更新訂單狀態 🎄' })
+                     : await apiPost({ action: 'report', id: id.replace(/^XC-?/, 'XC-'), phone, last5: l5, amount: Number(amt), time: t.replace('T', ' ') });
+    if (!res.ok) throw new Error(res.msg);
+    msg.style.color = 'var(--green)'; msg.textContent = '✅ ' + res.msg;
+    $('#reportForm').reset();
+  } catch (err) { msg.textContent = err.message || '送出失敗，請稍後再試'; }
+  btn.disabled = false; btn.textContent = '送出匯款回報';
+};
+
+/* ---------- 查詢訂單 ---------- */
+const chip = (t) => {
+  const c = { '未付款': 'c-unpaid', '已回報匯款': 'c-report', '已確認收款': 'c-paid', '已取消': 'c-cancel' }[t] || 'c-ship';
+  return `<span class="chip ${c}">${esc(t)}</span>`;
+};
+$('#queryForm').onsubmit = async e => {
+  e.preventDefault();
+  const phone = normPhone($('#qPhone').value), msg = $('#queryMsg'), list = $('#olist');
+  if (mark('#qPhone', !PHONE.test(phone))) { msg.textContent = '請輸入正確的手機號碼'; return; }
+  msg.textContent = ''; list.innerHTML = '<div class="empty">查詢中…</div>';
+  try {
+    const res = DEMO ? { ok: true, orders: [
+        { id: 'XC-013', time: '2026-12-03 15:20', qty: 2, total: 760, method: '自取', shipDate: '2026-12-10', pay: '未付款', status: '備貨中' },
+        { id: 'XC-008', time: '2026-12-02 21:05', qty: 1, total: 440, method: '超商寄送（7-11 和平門市）', shipDate: '2026-12-09', pay: '已確認收款', status: '已出貨' } ] }
+      : await apiGet({ action: 'query', phone });
+    if (!res.ok) throw new Error(res.msg);
+    if (!res.orders.length) { list.innerHTML = '<div class="empty">查不到這支手機的訂單 🎄</div>'; return; }
+    list.innerHTML = res.orders.map(o => `
+      <div class="oc">
+        <div class="oc-top"><b>${esc(o.id)}</b><div class="chips">${chip(o.pay)}${o.status !== '備貨中' || o.pay !== '未付款' ? chip(o.status) : chip('備貨中')}</div></div>
+        <div class="oc-meta">
+          <div>🍪 ${esc(o.qty)} 罐｜應付 <b style="color:var(--red-d)">${Number(o.total).toLocaleString()}</b> 元</div>
+          <div>🚚 ${esc(o.method)}｜${o.shipDate ? '預計 ' + esc(md(o.shipDate)) : esc(o.shipNote || '出貨日請私訊確認')}</div>
+          <div>🕒 下單時間 ${esc(o.time)}</div>
+        </div>
+        ${o.pay === '未付款' && o.status !== '已取消' ? `<button class="btn ghost sm" style="margin-top:10px" data-rid="${esc(o.id)}" data-amt="${esc(o.total)}">💌 回報這筆匯款</button>` : ''}
+      </div>`).join('');
+    list.querySelectorAll('[data-rid]').forEach(b => b.onclick = () => { fillReport({ id: b.dataset.rid, phone, total: b.dataset.amt }); showTab('report'); });
+  } catch (err) { list.innerHTML = ''; msg.textContent = err.message || '查詢失敗，請稍後再試'; }
+};
+
+/* ---------- 小工具 ---------- */
+let tt; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+
+/* ---------- 雪花 ---------- */
+(function snow() {
+  const cv = $('#snow'), cx = cv.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W, H, fl = [];
+  const rs = () => { W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio; };
+  rs(); addEventListener('resize', rs);
+  for (let i = 0; i < 55; i++) fl.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2.4 + .8, s: Math.random() * .4 + .2, d: Math.random() * 6 });
+  (function draw() {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of fl) {
+      f.y += f.s / 400; f.d += .01; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      cx.beginPath(); cx.arc((f.x + Math.sin(f.d) * .01) * W, f.y * H, f.r * devicePixelRatio, 0, 7); cx.fill();
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- 開始 ---------- */
+try { const s = JSON.parse(localStorage.getItem('xc_last') || 'null'); if (s) { lastOrder = s; fillReport(s); $('#qPhone').value = s.phone; } } catch (e) {}
+loadStatus();
+</script>
+</body>
+</html>
